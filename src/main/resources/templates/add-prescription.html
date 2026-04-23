@@ -1,0 +1,60 @@
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Thêm đơn thuốc</title>
+    <link rel="stylesheet"
+          href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css">
+</head>
+<body class="container mt-4">
+
+<h2 class="text-center">Thêm đơn thuốc</h2>
+
+<form th:action="@{/medicine/handle-add}" th:object="${prescription}" method="post">
+
+    <!-- Patient -->
+    <div class="form-group">
+        <label>Tên bệnh nhân</label>
+        <input type="text" th:field="*{patientName}" class="form-control">
+        <small class="text-danger" th:errors="*{patientName}"></small>
+    </div>
+
+    <!-- Details -->
+    <h5>Chi tiết thuốc</h5>
+
+    <table class="table">
+        <thead>
+        <tr>
+            <th>Thuốc</th>
+            <th>Số lượng</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="d, iStat : *{details}">
+            <!-- chọn thuốc -->
+            <td>
+                <select th:field="*{details[__${iStat.index}__].medicineId}" class="form-control">
+                    <option value="">Chọn thuốc </option>
+                    <option th:each="m : ${listMedicine}"
+                            th:value="${m.id}"
+                            th:text="${m.name}">
+                    </option>
+                </select>
+            </td>
+
+            <!-- số lượng -->
+            <td>
+                <input type="number"
+                       th:field="*{details[__${iStat.index}__].quantity}"
+                       class="form-control">
+            </td>
+        </tr>
+        </tbody>
+    </table>
+
+    <button type="submit" class="btn btn-success">Lưu</button>
+    <a href="/medicine/list" class="btn btn-secondary">Quay lại</a>
+
+</form>
+
+</body>
+</html>

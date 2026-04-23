@@ -1,0 +1,10 @@
+Kịch bản lỗi (LazyInitializationException):
+    Load Prescription nhưng details để LAZY
+    Kết thúc Service → Session đóng
+    Sang Controller/View truy cập:
+    prescription.getDetails()
+--> Lỗi:  LazyInitializationException
+==> Cách khắc phục
+    Dùng JOIN FETCH trong HQL
+    Hoặc chuyển sang DTO
+    Hoặc load trước trong transaction ()
